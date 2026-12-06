@@ -8,7 +8,7 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 所在仓 | `D:/Ai-Files/Repos/GitHub/bpm-key-tools/` |
+| 所在仓 | `D:/Ai-Files/Repos/bpm-key-tools/` |
 | 对应库内项目 | `D:/1-个人知识库_Vault/5-领域-A/06-软件制作/88-BPM调性识别工具/` |
 | 唯一状态入口 | 项目 88 的 `Documentation.md`（本目录不维护项目状态） |
 | 阶段 | S1 算法评测与路线拍板 · 仅 S1-A 子批 |
@@ -57,7 +57,7 @@ cargo test --offline eval_real_manifest -- --ignored --nocapture
 ## 运行
 
 ```bash
-cd D:/Ai-Files/Repos/GitHub/bpm-key-tools/eval
+cd D:/Ai-Files/Repos/bpm-key-tools/eval
 D:/Ai-Files/Tools/BuildEnv/sfx-tools-ai/Scripts/python.exe evaluate.py --out results
 ```
 
@@ -68,4 +68,4 @@ D:/Ai-Files/Tools/BuildEnv/sfx-tools-ai/Scripts/python.exe evaluate.py --out res
 - 只写本目录 `results/`；不写知识库、不写音乐库标签、不改写任何原音频文件。
 - 本目录随母仓 `bpm-key-tools` 管理，不单独建仓；不建远端、不提交、不推送、不打包 zip。
 - aubio（GPL）与 essentia（AGPL）排除；引入 ONNX 模型前须另行审再分发许可。
-- 正式代码仓已定为 `D:/Ai-Files/Repos/GitHub/bpm-key-tools/`；本目录是其评测基线，不是产品算法。
+- 正式代码仓已定为 `D:/Ai-Files/Repos/bpm-key-tools/`；本目录是其评测基线，不是产品算法。

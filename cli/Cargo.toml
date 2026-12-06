@@ -1,0 +1,28 @@
+[package]
+name = "bpmkey-cli"
+version = "0.1.0"
+edition = "2021"
+description = "BPM Key Tools 的无界面批量分析器：复用 src-tauri/src/analysis.rs 的 DSP 内核，输出 CSV/JSONL"
+publish = false
+
+[[bin]]
+name = "bpmkey-cli"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+lofty = "0.22"
+symphonia = { version = "0.5.5", default-features = false, features = [
+    "aac",
+    "adpcm",
+    "aiff",
+    "flac",
+    "isomp4",
+    "mp3",
+    "pcm",
+    "wav",
+] }
+
+[profile.release]
+opt-level = 3

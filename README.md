@@ -31,6 +31,7 @@ Tauri 2 + React + Rust。算法内核与界面解耦，只留可插拔接口；�
 | `eval/` | 评测基线：合成信号生成、经典 DSP 基线、指标脚本与可复现报告。自 `D:/Ai-Files/Projects/bpm-key-eval/` 迁入 |
 | `src/` | 前端（React 19 + TypeScript）：`App.tsx` 复核队列与扫描/试听流程、`Waveform.tsx` 波形画布、`mock.ts` 演示数据、`styles.css` 设计令牌与样式 |
 | `src-tauri/` | Rust 侧：`Cargo.toml`、`tauri.conf.json`、`capabilities/main.json`、`src/main.rs`（扫描 / 波形峰值 / 元数据写回 / 拖放解析 / `app_info` / `analyze_file`）、`src/analysis.rs`（DSP 算法内核，含自写 FFT 与单元测试）、`icons/` |
+| `cli/` | 无界面批量分析器 `bpmkey-cli`：`#[path]` 直挂 `src-tauri/src/analysis.rs`，无算法副本；独立 crate，不参与 tauri 打包。见 `cli/README.md` |
 | `scripts/build.ps1` | 固化便携 Rust 工具链的构建脚本（检查 `npx tauri build` 退出码与产物时间戳，失败直接 `exit` 非 0） |
 | `engine/` | 模型引擎：`model_runner.py`（参考 runner：numpy mel + onnxruntime）、`spec.example.json`、`README.md`（配置、输出契约、权重许可说明） |
 
@@ -117,6 +118,7 @@ cargo test --offline eval_real_manifest -- --ignored --nocapture
 
 - 已安装位置：`D:/Ai-Files/Tools/Exe/09-BPM Key Tools（BPM 调性识别）/bpm-key-tool-v0.4.0/`（旧版 v0.3.0 / v0.2.1 保留在旁）
 - 带文件夹启动：`bpm-key-tool.exe "D:/某音频目录"` —— 第一个存在的目录参数会被自动扫描（脚本化、排障时省掉文件对话框）
+- 命令行批量（无界面）：`cli/target/release/bpmkey-cli.exe "<目录>" "<输出.csv>"`，可加 `--jsonl` / `--quiet`；构建与列说明见 `cli/README.md`
 - 桌面快捷方式：`BPM Key Tools.lnk`
 - 运行依赖系统 WebView2（Windows 10/11 通常自带）
 
