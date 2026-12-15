@@ -7,14 +7,15 @@
 //! - runner 可以换（Python / 独立 exe / 别的机器），只要遵守同一份 JSON 契约。
 //!
 //! 配置文件（可用环境变量 `BPM_MODEL_CONFIG` 覆盖，便于测试）：
-//! `%APPDATA%\BPM Key Tools\model-engine.json`
+//! `D:\Apps\bpmkeytools\data\model-engine.json`（数据根可用 `BPM_DATA_DIR` 覆盖）
+//! 旧版 `%APPDATA%\BPM Key Tools\model-engine.json` 在新位置缺失时首次读取会自动复制过来。
 //! ```json
 //! {
 //!   "exe": "D:\\Ai-Files\\Tools\\BuildEnv\\sfx-tools-ai\\Scripts\\python.exe",
 //!   "args": ["D:\\Ai-Files\\Repos\\bpm-key-tools\\engine\\model_runner.py",
 //!            "--audio", "{audio}", "--config", "{config}"],
 //!   "timeoutSec": 180,
-//!   "modelsDir": "C:\\Users\\<你>\\AppData\\Roaming\\BPM Key Tools\\models"
+//!   "modelsDir": "D:\\Apps\\bpmkeytools\\data\\models"
 //! }
 //! ```
 //! 占位符：`{audio}` = 解码后的临时 WAV，`{config}` = 本配置文件自身的路径。
@@ -71,10 +72,9 @@ fn config_path() -> PathBuf {
     if let Ok(p) = std::env::var("BPM_MODEL_CONFIG") {
         return PathBuf::from(p);
     }
-    let appdata = std::env::var("APPDATA").unwrap_or_default();
-    PathBuf::from(appdata)
-        .join("BPM Key Tools")
-        .join("model-engine.json")
+    let target = crate::paths::data_dir().join("model-engine.json");
+    let legacy = crate::paths::legacy_model_config_path();
+    crate::paths::adopt_model_config(&target, &legacy)
 }
 
 fn load_config() -> Result<(ModelConfig, PathBuf), String> {

@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "BPM Key Tools",
-  "version": "0.4.1",
+  "version": "0.4.3",
   "identifier": "local.bpmkeytool.desktop",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -10,15 +10,7 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "windows": [
-      {
-        "title": "BPM Key Tools",
-        "width": 1180,
-        "height": 780,
-        "minWidth": 900,
-        "minHeight": 600
-      }
-    ],
+    "windows": [],
     "security": {
       "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: asset: http://asset.localhost",
       "assetProtocol": {

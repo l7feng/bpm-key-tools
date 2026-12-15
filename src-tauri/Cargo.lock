@@ -338,7 +338,7 @@ dependencies = [
 
 [[package]]
 name = "bpm-key-tool"
-version = "0.4.1"
+version = "0.4.3"
 dependencies = [
  "lofty",
  "rfd",

@@ -1,4 +1,4 @@
-# 构建 BPM 调性识别（使用本机便携 Rust 工具链，不依赖系统 PATH）
+﻿# 构建 BPM 调性识别（使用本机便携 Rust 工具链，不依赖系统 PATH）
 # 用法：在 PowerShell 中执行  powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 #
 # 退出码：0 = 构建成功且 exe 已更新；非 0 = 任一步失败（失败即停，不再"npx 失败仍报成功"）。

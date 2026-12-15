@@ -2,6 +2,7 @@
 
 mod analysis;
 mod model_engine;
+mod paths;
 
 use lofty::config::{ParseOptions, WriteOptions};
 use lofty::file::BoundTaggedFile;
@@ -495,7 +496,26 @@ fn resolve_drop_folder(paths: Vec<String>) -> Option<String> {
 }
 
 fn main() {
+    // 运行数据统一到 D:\Apps\bpmkeytools\data：WebView2 用户数据放 data\webview，
+    // 首次启动若新目录不存在则接管旧 %LOCALAPPDATA%\local.bpmkeytool.desktop\EBWebView。
+    let webview_dir = paths::webview_data_dir();
     tauri::Builder::default()
+        .setup(move |app| {
+            let _ = paths::adopt_legacy_webview(&webview_dir, &paths::legacy_webview_root());
+            // 窗口改为在代码里创建（而非 tauri.conf.json 的 app.windows），
+            // 才能通过 data_directory 把 WebView2 用户数据指到数据根目录。
+            tauri::WebviewWindowBuilder::new(
+                app,
+                "main",
+                tauri::WebviewUrl::App("index.html".into()),
+            )
+            .title("BPM Key Tools")
+            .inner_size(1180.0, 780.0)
+            .min_inner_size(900.0, 600.0)
+            .data_directory(webview_dir.clone())
+            .build()?;
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             app_info,
             pick_folder,

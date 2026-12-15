@@ -20,7 +20,7 @@ exe ──decode_mono_at(22,050 Hz / 单声道)──► 临时 WAV
 
 ## 配置
 
-文件：`%APPDATA%\BPM Key Tools\model-engine.json`（`BPM_MODEL_CONFIG` 可覆盖，便于测试）
+文件：`D:\Apps\bpmkeytools\data\model-engine.json`（`BPM_MODEL_CONFIG` 可覆盖，便于测试；数据根可用 `BPM_DATA_DIR` 覆盖）。旧版 `%APPDATA%\BPM Key Tools\model-engine.json` 在新位置缺失时首次读取会自动复制过来。
 
 ```json
 {
@@ -31,7 +31,7 @@ exe ──decode_mono_at(22,050 Hz / 单声道)──► 临时 WAV
     "--config", "{config}"
   ],
   "timeoutSec": 180,
-  "modelsDir": "C:\\Users\\<你>\\AppData\\Roaming\\BPM Key Tools\\models"
+  "modelsDir": "D:\\bpmkeytools\\data\\models"
 }
 ```
 
@@ -84,7 +84,7 @@ models/
 ## 自检
 
 ```powershell
-& "D:\Ai-Files\Tools\BuildEnv\sfx-tools-ai\Scripts\python.exe" engine\model_runner.py --check --config "$env:APPDATA\BPM Key Tools\model-engine.json"
+& "D:\Ai-Files\Tools\BuildEnv\sfx-tools-ai\Scripts\python.exe" engine\model_runner.py --check --config "D:\Apps\bpmkeytools\data\model-engine.json"
 ```
 
 输出 `{"ready": true/false, "detail": "…"}`：检查 `modelsDir`、`spec.json`、权重文件、onnxruntime 是否齐全。

@@ -8,11 +8,11 @@
 
 本仓是**正式产品源码仓**，与 `D:/Ai-Files/Projects/bpm-key-eval/`（一次性评测原型，已迁入本仓 `eval/`）性质不同。
 
-## 现状（截至 2026-11-17）
+## 现状（截至 2026-12-15）
 
 | 项 | 状态 |
 | --- | --- |
-| 阶段 | S4 算法接入（0.4.1）：本地 DSP 内核 + 可选模型引擎（外部 runner，Basic Pitch 权重已入仓） |
+| 阶段 | S4 算法接入（0.4.2）：本地 DSP 内核 + 可选模型引擎（外部 runner，Basic Pitch 权重已入仓）；运行数据统一到 `D:\Apps\bpmkeytools\data` |
 | 已完成 | 仓骨架、`eval/` 评测基线、Tauri 2 GUI（React + TS）、真实文件夹扫描、文件夹拖入加载、试听与波形预览、既有标签读取、人工判定写入（TBPM / TKEY）、三通道状态展示、操作记录、release 构建、桌面快捷方式；**本地 DSP 分析（BPM / 调性 / 置信度 / 耗时）、算法候选面板与采用、引擎选择器、批量分析**；**真实素材评测 harness**；**模型引擎接入口（外部 runner，配置存在才可选）** |
 | 未完成 | 模型引擎的**真实权重与标定**（链路已通、网络代理当前不通，权重未下）、L1 结果库落盘、L2 音乐库标签联动、40 条真实标注集 |
 | 算法路线 | **已拍板：默认 DSP 先行，模型作为可选引擎**。`app_info` 的 `model` 引擎按配置返回 `ready`；未配置时界面标灰并给出原因，`analyze_file` 收到 `model` 但无配置会返回可读错误，不会退回 DSP 冒充模型结果。路线对比见知识库 `88-BPM调性识别工具/03-算法接入路线对比.md` |
@@ -50,7 +50,7 @@ Tauri 2 + React + Rust。算法内核与界面解耦，只留可插拔接口；�
 
 不把 onnxruntime 塞进安装包：Rust 只解码音频、传路径、解析 JSON，推理在外部进程里跑。
 
-- 配置：`%APPDATA%\BPM Key Tools\model-engine.json`（`BPM_MODEL_CONFIG` 可覆盖），字段 `exe` / `args`（`{audio}`、`{config}` 占位符）/ `timeoutSec` / `modelsDir`。
+- 配置：`D:\Apps\bpmkeytools\data\model-engine.json`（`BPM_MODEL_CONFIG` 可覆盖；数据根可用 `BPM_DATA_DIR` 覆盖）。旧版 `%APPDATA%\BPM Key Tools\model-engine.json` 在新位置缺失时首次读取会自动复制过来。字段 `exe` / `args`（`{audio}`、`{config}` 占位符）/ `timeoutSec` / `modelsDir`。
 - 状态：`app_info` 的 `model` 引擎按配置返回 `ready`；`modelsDir` 里没有 `.onnx` 时判未就绪，界面标灰并在面板下方给出原因。
 - 契约：runner 往 stdout 打一行 JSON（`bpm` / `bpmConfidence` / `key` / `keyConfidence` / `keyTop2` / `model` / `notes`），置信不足给 `null`。
 - 参考 runner：`engine/model_runner.py`（numpy 自算 log-mel + onnxruntime），权重与许可证留在使用者侧；`engine/README.md` 有 spec 说明与权重许可提示。
@@ -114,9 +114,21 @@ cargo test --offline eval_real_manifest -- --ignored --nocapture
 
 当前基线：`9 passed / 0 failed / 3 ignored`（ignored 为两个真实样本冒烟用例 + 评测 harness）。
 
+## 运行数据（0.4.2 起）
+
+统一放在 `D:\Apps\bpmkeytools\data\`（可用 `BPM_DATA_DIR` 覆盖），与软件安装目录规范一致：
+
+| 路径 | 用途 |
+| --- | --- |
+| `D:\Apps\bpmkeytools\data\model-engine.json` | 模型引擎配置（旧 `%APPDATA%\BPM Key Tools\model-engine.json` 首次读取时自动复制接管） |
+| `D:\Apps\bpmkeytools\data\models\` | 可选：模型权重与 `spec.json`，由配置里的 `modelsDir` 指向 |
+| `D:\Apps\bpmkeytools\data\webview\EBWebView\` | WebView2 用户数据（窗口在代码里用 `WebviewWindowBuilder::data_directory` 指定；旧 `%LOCALAPPDATA%\local.bpmkeytool.desktop\EBWebView` 首次启动自动复制接管） |
+
+旧位置的文件保留不删，确认新版正常后可手动清理。界面本身不存业务数据（分析结果只在内存里，写回只改音频标签）。
+
 ## 安装与运行
 
-- 已安装位置：`D:/Ai-Files/Tools/Exe/09-BPM Key Tools（BPM 调性识别）/bpm-key-tool-v0.4.0/`（旧版 v0.3.0 / v0.2.1 保留在旁）
+- 已安装位置：`D:/Ai-Files/Tools/Exe/09-BPM Key Tools（BPM 调性识别）/bpm-key-tool-v0.4.2/`
 - 带文件夹启动：`bpm-key-tool.exe "D:/某音频目录"` —— 第一个存在的目录参数会被自动扫描（脚本化、排障时省掉文件对话框）
 - 命令行批量（无界面）：`cli/target/release/bpmkey-cli.exe "<目录>" "<输出.csv>"`，可加 `--jsonl` / `--quiet`；构建与列说明见 `cli/README.md`
 - 桌面快捷方式：`BPM Key Tools.lnk`
