@@ -128,7 +128,7 @@ cargo test --offline eval_real_manifest -- --ignored --nocapture
 
 ## 安装与运行
 
-- 已安装位置：`D:/Ai-Files/Tools/Exe/09-BPM Key Tools（BPM 调性识别）/bpm-key-tool-v0.4.2/`
+- 已安装位置：`D:\Apps\bpmkeytools\app\`
 - 带文件夹启动：`bpm-key-tool.exe "D:/某音频目录"` —— 第一个存在的目录参数会被自动扫描（脚本化、排障时省掉文件对话框）
 - 命令行批量（无界面）：`cli/target/release/bpmkey-cli.exe "<目录>" "<输出.csv>"`，可加 `--jsonl` / `--quiet`；构建与列说明见 `cli/README.md`
 - 桌面快捷方式：`BPM Key Tools.lnk`
