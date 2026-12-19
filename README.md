@@ -112,7 +112,7 @@ cargo test --offline waveform_real_files -- --ignored --nocapture
 cargo test --offline eval_real_manifest -- --ignored --nocapture
 ```
 
-当前基线：`9 passed / 0 failed / 3 ignored`（ignored 为两个真实样本冒烟用例 + 评测 harness）。
+当前基线：`14 passed / 0 failed / 3 ignored`（ignored 为两个真实样本冒烟用例 + 评测 harness）。
 
 ## 运行数据（0.4.2 起）
 
